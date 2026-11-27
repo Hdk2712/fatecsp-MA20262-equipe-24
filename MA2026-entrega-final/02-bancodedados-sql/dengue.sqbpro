@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="C:/Users/Administrador/Desktop/Microinformática/dengue.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="0"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="9646"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="dengue_semanal" custom_title="0" dock_id="1" table="4,14:maindengue_semanal"/><dock_state state="000000ff00000000fd0000000100000002000001e90000017afc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000000001e90000012900ffffff000001e90000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="dengue_semanal" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="67"/><column index="2" value="81"/><column index="3" value="87"/><column index="4" value="145"/><column index="5" value="106"/><column index="6" value="134"/><column index="7" value="138"/><column index="8" value="112"/><column index="9" value="119"/><column index="10" value="99"/><column index="11" value="76"/><column index="12" value="87"/><column index="13" value="135"/><column index="14" value="135"/><column index="15" value="135"/><column index="16" value="135"/><column index="17" value="135"/><column index="18" value="135"/><column index="19" value="103"/><column index="20" value="179"/><column index="21" value="96"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="municipio" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="79"/><column index="2" value="79"/><column index="3" value="76"/><column index="4" value="131"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="sih_mensal" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="41"/><column index="2" value="81"/><column index="3" value="97"/><column index="4" value="75"/><column index="5" value="43"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">SELECT mes_referencia, casos_estimados_somados, casos_registrados_somados
+FROM vw_dengue_mensal ORDER BY mes_referencia;
+SELECT mes_referencia, incidencia_media_100k, casos_estimados_somados
+FROM vw_dengue_mensal
+ORDER BY incidencia_media_100k DESC LIMIT 10;
+SELECT mes_referencia, internacoes, obitos, letalidade_hospitalar_pct
+FROM vw_dengue_mensal ORDER BY mes_referencia;
+SELECT data_ini_se, semana_epidemiologica, casos_estimados, rt, prob_rt_maior_1
+FROM dengue_semanal WHERE rt &gt; 1
+ORDER BY rt DESC LIMIT 20;
+WITH media AS (
+  SELECT AVG(incidencia_media_100k) AS media_inc
+  FROM vw_dengue_mensal
+)
+SELECT v.mes_referencia, v.incidencia_media_100k, media.media_inc
+FROM vw_dengue_mensal v CROSS JOIN media
+WHERE v.incidencia_media_100k &gt; media.media_inc
+ORDER BY v.incidencia_media_100k DESC;
+SELECT mes_referencia, temperatura_media, casos_estimados_somados
+FROM vw_dengue_mensal
+WHERE temperatura_media IS NOT NULL
+ORDER BY temperatura_media DESC;
+SELECT
+    (SELECT COUNT(*) FROM municipio) AS total_municipios,
+    (SELECT COUNT(*) FROM dengue_semanal) AS total_registros_semanais,
+    (SELECT COUNT(*) FROM sih_mensal) AS total_registros_sih;</sql><current_tab id="0"/></tab_sql></sqlb_project>
