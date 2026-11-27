@@ -1,1 +1,2 @@
-
+Arquivo de origem: `Dashboard_Dengue_Final(1).xlsx`, aba `Base_Dados` (875 registros semanais, período observado de 03/01/2010 a 04/10/2026). O banco preserva os campos de origem selecionados e não utiliza as colunas calculadas que aparecem com `#REF!`/erros na planilha de dashboard.
+O relatório agrega por mês os casos estimados e registrados (soma dos registros semanais), média de incidência, Rt máximo e número de semanas. A soma semanal é uma agregação operacional do recorte, não deve ser interpretada como contagem mensal oficial de casos novos sem validar a regra epidemiológica de atribuição temporal.
